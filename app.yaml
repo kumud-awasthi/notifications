@@ -1,0 +1,13 @@
+command:
+  - streamlit
+  - run
+  - app.py
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: NF_REGISTRY
+    value: techm_rogers.notification_framework
+  - name: NF_ADMIN_GROUP
+    value: admins
+  - name: NF_CLIENT_PATH
+    value: /Workspace/Users/ka001115683@techm365demo.onmicrosoft.com/notification_framework
