@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    notification_hub_sample_job:
+      name: notification-hub-sample-job
+      tasks:
+        - task_key: load
+          email_notifications: {}
+          notebook_task:
+            base_parameters:
+              source_table: samples.nyctaxi.trips
+            notebook_path: ..\src\sample_job_custom_notification.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+      description: 'Sample job: workload only. Notifications are configured in Job > Notifications as the webhook destination nfw-platform_demo.daily_load_summary (notification-webhook Databricks App -> Graph shared mailbox -> team DL).'
+      email_notifications: {}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tags:
+        "framework": "notification-hub"
+        "team": "platform_demo"
+      trigger:
+        pause_status: UNPAUSED
+        table_update:
+          condition: ALL_UPDATED
+          table_names:
+            - techm_rogers.notification_framework.teams
+            - techm_rogers.notification_framework.templates
+      webhook_notifications:
+        on_failure:
+          - id: 491c78bd-5bed-4edb-bd51-c17a9542038d
+        on_start:
+          - id: 491c78bd-5bed-4edb-bd51-c17a9542038d
+        on_success:
+          - id: 491c78bd-5bed-4edb-bd51-c17a9542038d
